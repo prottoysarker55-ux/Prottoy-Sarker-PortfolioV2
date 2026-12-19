@@ -1,0 +1,124 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== GLOBAL PRIMITIVES ====================
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
+    }
+
+    // Bootstrapped owner email (verified only) OR explicit /admins/{uid} document
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'prottoysarker55@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ==================== VALIDATION BLUEPRINTS ====================
+    // Synced verbatim with firebase-blueprint.json -> ContactMessage
+    function isValidContactMessage(data) {
+      return data.keys().hasAll([
+          'name',
+          'email',
+          'subject',
+          'message',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name',
+          'email',
+          'subject',
+          'message',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 100
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 160
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.subject is string
+        && data.subject.size() >= 0
+        && data.subject.size() <= 120
+        && data.message is string
+        && data.message.size() >= 5
+        && data.message.size() <= 2000
+        && data.status is string
+        && data.status in ['unread', 'read']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ==================== /messages/{messageId} ====================
+    // Direct visitor inquiries: public validated create; strictly admin-only PII read/manage.
+    match /messages/{messageId} {
+      // Strictly isolated PII: only verified portfolio owner/admin may read or list
+      allow get: if isSignedIn() && isValidId(messageId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+
+      // Public visitors may submit a direct message without signing in,
+      // strictly locked to valid schema, initial 'unread' state, and server timestamps.
+      allow create: if isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().status == 'unread'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Action-based update: verified admin may ONLY toggle read status and updatedAt.
+      allow update: if isSignedIn()
+        && isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && isAdmin()
+        && incoming().name == existing().name
+        && incoming().email == existing().email
+        && incoming().subject == existing().subject
+        && incoming().message == existing().message
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+      // Verified admin may delete messages from their inbox
+      allow delete: if isSignedIn() && isValidId(messageId) && isAdmin();
+    }
+
+    // ==================== /admins/{adminId} ====================
+    // Managed strictly out-of-band via Firebase Console; no client mutations or listing.
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}
