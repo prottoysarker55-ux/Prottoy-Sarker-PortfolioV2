@@ -110,14 +110,14 @@ export const PORTFOLIO_DATA = {
     facebookUrl: 'https://www.facebook.com/share/1GDbs14Q3v/',
     instagramUrl: 'https://www.instagram.com/prottoy_sarker8?bqrl=MW4xMW1kNGJhYzFvMQ==',
     videoResumeUrl: 'https://drive.google.com/file/d/1fTDSE1YCfDSpWwSOnq1l6qWZs_OMJs6j/view?usp=sharing',
-    cvPdfUrl: '/assets/aistudio/Prottoy_Sarker_CV_3902e173.pdf',
-    portraitImage: '/assets/aistudio/WhatsApp_Image_2026-12-20_at_1.44.27_AM_b9a0c111.jpeg',
-    deskImage: '/src/assets/images/about_journey_desk_1797705404739.jpg',
-    securityDeskImage: '/src/assets/images/about_security_terminal_1797707029352.jpg',
-    kyotoImage: '/src/assets/images/beyond_kyoto_night_1797705407324.jpg',
-    mountainImage: '/src/assets/images/beyond_mountain_dawn_1797705407939.jpg',
-    gamingImage: '/src/assets/images/beyond_gaming_night_1797707032882.jpg',
-    sacredLampImage: '/src/assets/images/beyond_sacred_lamp_1797707031910.jpg',
+    cvPdfUrl: './assets/aistudio/Prottoy_Sarker_CV_3902e173.pdf',
+    portraitImage: './assets/aistudio/WhatsApp_Image_2026-12-20_at_1.44.27_AM_b9a0c111.jpeg',
+    deskImage: './src/assets/images/about_journey_desk_1797705404739.jpg',
+    securityDeskImage: './src/assets/images/about_security_terminal_1797707029352.jpg',
+    kyotoImage: './src/assets/images/beyond_kyoto_night_1797705407324.jpg',
+    mountainImage: './src/assets/images/beyond_mountain_dawn_1797705407939.jpg',
+    gamingImage: './src/assets/images/beyond_gaming_night_1797707032882.jpg',
+    sacredLampImage: './src/assets/images/beyond_sacred_lamp_1797707031910.jpg',
     careerObjective:
       'Motivated Computer Science and Engineering student at Daffodil International University with a strong interest in Software Engineering, Cybersecurity, Artificial Intelligence, and technology-driven business solutions. Currently in the 5th semester, possessing foundational knowledge of programming, networking, Linux, cybersecurity, and AI. Seeking an internship opportunity to apply technical knowledge, develop real-world problem-solving skills, contribute to meaningful projects, and grow as a technology professional.',
     marqueeKeywords: [
@@ -139,36 +139,36 @@ export const PORTFOLIO_DATA = {
 
   aboutWorkImages: [
     {
-      src: '/src/assets/images/about_journey_desk_1797705404739.jpg',
+      src: './src/assets/images/about_journey_desk_1797705404739.jpg',
       caption: 'Software Craft & Photography',
     },
     {
-      src: '/src/assets/images/about_security_terminal_1797707029352.jpg',
+      src: './src/assets/images/about_security_terminal_1797707029352.jpg',
       caption: 'Cybersecurity & Systems Study',
     },
   ],
 
   beyondGallery: [
     {
-      src: '/src/assets/images/beyond_kyoto_night_1797705407324.jpg',
+      src: './src/assets/images/beyond_kyoto_night_1797705407324.jpg',
       label: 'Japanese Dreamscape',
       quote: 'Small steps every day create extraordinary journeys.',
       alt: 'Serene Japanese night garden reflecting a single paper lantern',
     },
     {
-      src: '/src/assets/images/beyond_mountain_dawn_1797705407939.jpg',
+      src: './src/assets/images/beyond_mountain_dawn_1797705407939.jpg',
       label: 'The Quiet Summit',
       quote: 'Great things take patience, practice, and the courage to climb.',
       alt: 'Misty pine mountain ridge at dawn',
     },
     {
-      src: '/src/assets/images/beyond_gaming_night_1797707032882.jpg',
+      src: './src/assets/images/beyond_gaming_night_1797707032882.jpg',
       label: 'Game On',
       quote: 'Every level you clear makes you stronger. Keep playing, keep learning.',
       alt: 'Quiet late-night creative gaming and coding desk',
     },
     {
-      src: '/src/assets/images/beyond_sacred_lamp_1797707031910.jpg',
+      src: './src/assets/images/beyond_sacred_lamp_1797707031910.jpg',
       label: 'Faith · Courage · Compassion',
       quote: 'Let wisdom guide your mind, courage guide your actions, and kindness guide your heart.',
       alt: 'Traditional brass oil diya lamp burning quietly on dark slate',
@@ -306,7 +306,7 @@ export const PORTFOLIO_DATA = {
       tags: ['C', 'File Handling', 'Arrays', 'Console UI'],
       hasInteractiveDemo: true,
       demoType: 'movie-ticket',
-      image: '/src/assets/images/project_movie_cinema_1797707031485.jpg',
+      image: './src/assets/images/project_movie_cinema_1797707031485.jpg',
       repoUrl: 'https://github.com/prottoysarker55-ux',
     },
     {
@@ -329,7 +329,7 @@ export const PORTFOLIO_DATA = {
       tags: ['Python', 'AI & ML', 'Image Classification', 'Dataset Prep'],
       hasInteractiveDemo: true,
       demoType: 'rice-ml',
-      image: '/src/assets/images/project_rice_ml_1797705405735.jpg',
+      image: './src/assets/images/project_rice_ml_1797705405735.jpg',
       repoUrl: 'https://github.com/prottoysarker55-ux',
     },
     {
@@ -352,7 +352,7 @@ export const PORTFOLIO_DATA = {
       tags: ['C++', 'BFS / DFS', 'Dijkstra', 'Floyd–Warshall'],
       hasInteractiveDemo: true,
       demoType: 'campus-nav',
-      image: '/src/assets/images/project_campus_map_1797707031631.jpg',
+      image: './src/assets/images/project_campus_map_1797707031631.jpg',
       repoUrl: 'https://github.com/prottoysarker55-ux',
     },
     {
@@ -374,7 +374,7 @@ export const PORTFOLIO_DATA = {
       tags: ['C++', 'DAG', 'Dependency Graph', 'Problem Solving'],
       hasInteractiveDemo: true,
       demoType: 'course-prereq',
-      image: '/src/assets/images/project_course_dag_1797708803615.jpg',
+      image: './src/assets/images/project_course_dag_1797708803615.jpg',
       repoUrl: 'https://github.com/prottoysarker55-ux',
     },
     {
@@ -396,7 +396,7 @@ export const PORTFOLIO_DATA = {
       tags: ['C++', 'Allocation Logic', 'Conflict Prevention'],
       hasInteractiveDemo: true,
       demoType: 'event-seating',
-      image: '/src/assets/images/project_event_hall_1797708801319.jpg',
+      image: './src/assets/images/project_event_hall_1797708801319.jpg',
       repoUrl: 'https://github.com/prottoysarker55-ux',
     },
     {
@@ -418,7 +418,7 @@ export const PORTFOLIO_DATA = {
       tags: ['C++', 'Dynamic Programming', 'Optimization'],
       hasInteractiveDemo: true,
       demoType: 'coin-change',
-      image: '/src/assets/images/project_coin_dp_1797708804736.jpg',
+      image: './src/assets/images/project_coin_dp_1797708804736.jpg',
       repoUrl: 'https://github.com/prottoysarker55-ux',
     },
     {
@@ -440,7 +440,7 @@ export const PORTFOLIO_DATA = {
       tags: ['C++', 'Priority Weights', 'Planning Tool'],
       hasInteractiveDemo: true,
       demoType: 'budget-splitter',
-      image: '/src/assets/images/project_budget_plan_1797708803858.jpg',
+      image: './src/assets/images/project_budget_plan_1797708803858.jpg',
       repoUrl: 'https://github.com/prottoysarker55-ux',
     },
     {
@@ -462,7 +462,7 @@ export const PORTFOLIO_DATA = {
       tags: ['Queue Management', 'Time Saving', 'Service Experience'],
       hasInteractiveDemo: true,
       demoType: 'potasquee',
-      image: '/src/assets/images/project_potasquee_kiosk_1797708803568.jpg',
+      image: './src/assets/images/project_potasquee_kiosk_1797708803568.jpg',
       repoUrl: 'https://github.com/prottoysarker55-ux',
     },
     {
@@ -484,7 +484,7 @@ export const PORTFOLIO_DATA = {
       tags: ['Responsive Design', 'Frontend', 'Personal Branding'],
       hasInteractiveDemo: true,
       demoType: 'portfolio-evolution',
-      image: '/src/assets/images/project_portfolio_editorial_1797708805440.jpg',
+      image: './src/assets/images/project_portfolio_editorial_1797708805440.jpg',
       repoUrl: 'https://github.com/prottoysarker55-ux/prottoy-portfolio',
     },
     {
@@ -506,7 +506,7 @@ export const PORTFOLIO_DATA = {
       tags: ['Java', 'JavaScript', 'Frontend + Backend', 'Team Project'],
       hasInteractiveDemo: true,
       demoType: 'shop-pos',
-      image: '/src/assets/images/project_pos_shop_1797707031566.jpg',
+      image: './src/assets/images/project_pos_shop_1797707031566.jpg',
       repoUrl: 'https://github.com/prottoysarker55-ux',
     },
   ] as ProjectItem[],

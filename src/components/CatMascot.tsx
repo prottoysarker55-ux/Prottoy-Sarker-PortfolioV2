@@ -6,10 +6,10 @@ import { playLaughSound } from '../utils/sound';
 type MascotPose = 'front' | 'threeQuarter' | 'side' | 'back';
 
 const POSE_SRC: Record<MascotPose, string> = {
-  front: '/assets/mascot/cat-front.png',
-  threeQuarter: '/assets/mascot/cat-34.png',
-  side: '/assets/mascot/cat-side.png',
-  back: '/assets/mascot/cat-back.png',
+  front: './assets/mascot/cat-front.png',
+  threeQuarter: './assets/mascot/cat-34.png',
+  side: './assets/mascot/cat-side.png',
+  back: './assets/mascot/cat-back.png',
 };
 
 const PAGE_MESSAGES: Record<PageRoute, string[]> = {
